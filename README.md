@@ -83,7 +83,3 @@ transaction-cost modelling, Value-at-Risk / Conditional VaR, Monte Carlo simulat
 ## Disclaimer
 
 Educational project only — not investment advice.
-
-## License
-
-MIT

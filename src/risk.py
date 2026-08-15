@@ -1,13 +1,3 @@
-"""
-risk.py
-Risk analysis of the max-Sharpe portfolio:
-  - Historical and parametric (Gaussian) Value-at-Risk / CVaR
-  - Monte Carlo simulation of 1-year portfolio paths (GBM, correlated)
-
-Usage:
-    python src/risk.py
-"""
-
 import os
 import numpy as np
 import matplotlib
@@ -23,13 +13,13 @@ RESULTS = os.path.join(os.path.dirname(__file__), "..", "results")
 
 def main():
     os.makedirs(RESULTS, exist_ok=True)
-    weights = optimise()  # max-Sharpe weights (also regenerates frontier plot)
+    weights = optimise()
 
     prices = load_prices()
     rets = np.log(prices / prices.shift(1)).dropna()
     port_ret = rets.values @ weights
 
-    # ---- VaR / CVaR --------------------------------------------------------
+
     print("\n" + "=" * 60)
     print("Risk metrics for the max-Sharpe portfolio (1-day horizon)")
     print("=" * 60)
@@ -41,7 +31,7 @@ def main():
         print(f"{int(alpha * 100)}% VaR  historical: {hist_var * 100:5.2f}%   "
               f"parametric: {param_var * 100:5.2f}%   CVaR: {cvar * 100:5.2f}%")
 
-    # ---- Monte Carlo 1-year paths ------------------------------------------
+
     n_sims, horizon = 5000, 252
     mu = rets.mean().values
     cov = rets.cov().values

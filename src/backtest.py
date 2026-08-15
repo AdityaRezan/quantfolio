@@ -1,17 +1,3 @@
-"""
-backtest.py
-Backtests two classic strategies against buy-and-hold on each ticker:
-
-  1. SMA crossover  (50/200 golden cross, long/flat)
-  2. RSI mean-reversion (buy RSI<30, exit RSI>55)
-
-Includes transaction costs (0.1% per trade). Reports CAGR, Sharpe,
-max drawdown and win rate; plots equity curves for the best ticker.
-
-Usage:
-    python src/backtest.py
-"""
-
 import os
 import numpy as np
 import pandas as pd
@@ -22,7 +8,7 @@ import matplotlib.pyplot as plt
 from data_loader import load_prices, TICKERS
 
 RESULTS = os.path.join(os.path.dirname(__file__), "..", "results")
-COST = 0.001  # 10 bps per position change
+COST = 0.001
 
 
 def rsi(series, period=14):
@@ -35,7 +21,7 @@ def rsi(series, period=14):
 
 def sma_crossover_signal(price, fast=50, slow=200):
     sig = (price.rolling(fast).mean() > price.rolling(slow).mean()).astype(int)
-    return sig.shift(1).fillna(0)  # trade on next bar
+    return sig.shift(1).fillna(0)
 
 
 def rsi_signal(price, low=30, high=55):
@@ -88,7 +74,7 @@ def main():
     print(table.to_string(index=False))
     table.to_csv(os.path.join(RESULTS, "backtest_metrics.csv"), index=False)
 
-    # plot equity curves for the ticker where SMA beat buy & hold the most
+
     sma_rows = table[table.strategy == "SMA 50/200"].set_index("ticker")
     bh_rows = table[table.strategy == "Buy&Hold"].set_index("ticker")
     best = (sma_rows["CAGR %"] - bh_rows["CAGR %"]).idxmax()

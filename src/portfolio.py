@@ -1,13 +1,3 @@
-"""
-portfolio.py
-Markowitz mean-variance portfolio optimisation via Monte Carlo simulation
-of 20,000 random portfolios. Finds max-Sharpe and min-volatility portfolios
-and plots the efficient frontier.
-
-Usage:
-    python src/portfolio.py
-"""
-
 import os
 import numpy as np
 import matplotlib
@@ -17,7 +7,7 @@ import matplotlib.pyplot as plt
 from data_loader import load_prices, TICKERS
 
 RESULTS = os.path.join(os.path.dirname(__file__), "..", "results")
-RISK_FREE = 0.065  # ~ Indian 10Y G-Sec yield
+RISK_FREE = 0.065
 
 
 def portfolio_stats(weights, mean_rets, cov):
@@ -53,13 +43,13 @@ def main(n_portfolios=20000, seed=3):
         for t, wt in zip(TICKERS, w[i]):
             print(f"    {t:12s} {wt * 100:5.1f}%")
 
-    # equal-weight benchmark
+
     ew = np.ones(len(TICKERS)) / len(TICKERS)
     ew_ret, ew_vol, ew_sharpe = portfolio_stats(ew, mean_rets, cov)
     print(f"\nEqual-weight benchmark: return {ew_ret * 100:.2f}%, "
           f"vol {ew_vol * 100:.2f}%, Sharpe {ew_sharpe:.3f}")
 
-    # ---- efficient frontier plot -----------------------------------------
+
     fig, ax = plt.subplots(figsize=(11, 7))
     sc = ax.scatter(vol_arr * 100, ret_arr * 100, c=sharpe_arr, s=6,
                     cmap="viridis", alpha=0.55)
