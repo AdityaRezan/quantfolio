@@ -82,15 +82,3 @@ that shows a losing strategy honestly is more credible than one showing implausi
 
 **Risk** — 95% 1-day VaR ≈ 1.85%, 99% ≈ 2.5%, CVaR ≈ 2.9%. Monte Carlo over one year:
 median outcome 1.22×, 5th percentile 0.89×, ~14.5% chance of ending in loss.
-
-## Questions this project can answer
-
-- Why `μ − σ²/2` in the GBM drift? (Itô correction — log of an exponential of noise)
-- Why Cholesky decomposition, and what property must the correlation matrix have for it
-  to exist? (positive definiteness)
-- Why Dirichlet sampling for weights? (uniform over the long-only simplex)
-- What is lookahead bias and where exactly does the one-day shift prevent it?
-- Why does CVaR tell you something VaR doesn't?
-- Why do historical and parametric VaR agree here but diverge on real market data?
-  (real returns have fat tails; GBM is Gaussian)
-- Why √252 in annualising Sharpe?
